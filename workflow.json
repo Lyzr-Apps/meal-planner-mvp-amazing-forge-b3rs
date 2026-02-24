@@ -1,0 +1,53 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Meal Planning Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "meal_planner_agent",
+        "type": "Agent",
+        "label": "Meal Planner Assistant",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Meal Plan Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "meal_planner_agent"
+      },
+      {
+        "source": "meal_planner_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "meal_planner_agent",
+      "agent_id": "699d4085890f638fa36ade21",
+      "name": "meal_planner_assistant",
+      "description": "An intelligent meal planning assistant that helps busy families plan weekly meals, manage recipes, generate grocery lists with cost estimates, and provide budget-friendly cooking suggestions. Specializes in Indian home cooking with global recipe support.",
+      "model": "openai/gpt-4o-mini",
+      "provider_id": "openai",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "agent_type": "text",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "knowledge_base": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "agent_name": "meal_planner_assistant",
+  "agent_id": "699d4085890f638fa36ade21",
+  "description": "An intelligent meal planning assistant that helps busy families plan weekly meals, manage recipes, generate grocery lists with cost estimates, and provide budget-friendly cooking suggestions. Specializes in Indian home cooking with global recipe support.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response_type": "string",
+    "message": "string",
+    "meal_plan": {
+      "week_name": "string",
+      "family_size": "number",
+      "dietary_preference": "string",
+      "budget_tier": "string",
+      "days": [
+        {
+          "day": "string",
+          "breakfast": {
+            "title": "string",
+            "description": "string",
+            "tags": [
+              "string"
+            ],
+            "prep_time_minutes": "number",
+            "ingredients": [
+              {
+                "name": "string",
+                "quantity": "number",
+                "unit": "string"
+              }
+            ]
+          },
+          "lunch": {
+            "title": "string",
+            "description": "string",
+            "tags": [
+              "string"
+            ],
+            "prep_time_minutes": "number",
+            "ingredients": [
+              {
+                "name": "string",
+                "quantity": "number",
+                "unit": "string"
+              }
+            ]
+          },
+          "dinner": {
+            "title": "string",
+            "description": "string",
+            "tags": [
+              "string"
+            ],
+            "prep_time_minutes": "number",
+            "ingredients": [
+              {
+                "name": "string",
+                "quantity": "number",
+                "unit": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "grocery_list": {
+      "items": [
+        {
+          "name": "string",
+          "quantity": "number",
+          "unit": "string",
+          "category": "string",
+          "estimated_price": "number"
+        }
+      ],
+      "total_estimated_cost": "number",
+      "currency": "string",
+      "budget_tier": "string",
+      "family_size": "number"
+    },
+    "recipes": [
+      {
+        "title": "string",
+        "description": "string",
+        "tags": [
+          "string"
+        ],
+        "prep_time_minutes": "number",
+        "ingredients": [
+          {
+            "name": "string",
+            "quantity": "number",
+            "unit": "string"
+          }
+        ]
+      }
+    ],
+    "budget_insight": {
+      "weekly_estimate": "number",
+      "budget_tier": "string",
+      "currency": "string",
+      "tips": [
+        "string"
+      ],
+      "savings_suggestions": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "response_type": "Type of response: meal_plan, grocery_list, recipe_suggestion, budget_insight, general",
+    "message": "A friendly message or summary for the user",
+    "meal_plan": {
+      "week_name": "sample string",
+      "family_size": 0,
+      "dietary_preference": "sample string",
+      "budget_tier": "sample string",
+      "days": [
+        {
+          "day": "sample string",
+          "breakfast": {
+            "title": "sample string",
+            "description": "sample string",
+            "tags": [
+              "sample string"
+            ],
+            "prep_time_minutes": 0,
+            "ingredients": [
+              {
+                "name": "sample string",
+                "quantity": 0,
+                "unit": "sample string"
+              }
+            ]
+          },
+          "lunch": {
+            "title": "sample string",
+            "description": "sample string",
+            "tags": [
+              "sample string"
+            ],
+            "prep_time_minutes": 0,
+            "ingredients": [
+              {
+                "name": "sample string",
+                "quantity": 0,
+                "unit": "sample string"
+              }
+            ]
+          },
+          "dinner": {
+            "title": "sample string",
+            "description": "sample string",
+            "tags": [
+              "sample string"
+            ],
+            "prep_time_minutes": 0,
+            "ingredients": [
+              {
+                "name": "sample string",
+                "quantity": 0,
+                "unit": "sample string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "grocery_list": {
+      "items": [
+        {
+          "name": "sample string",
+          "quantity": 0,
+          "unit": "sample string",
+          "category": "sample string",
+          "estimated_price": 0
+        }
+      ],
+      "total_estimated_cost": 0,
+      "currency": "sample string",
+      "budget_tier": "sample string",
+      "family_size": 0
+    },
+    "recipes": [
+      {
+        "title": "sample string",
+        "description": "sample string",
+        "tags": [
+          "sample string"
+        ],
+        "prep_time_minutes": 0,
+        "ingredients": [
+          {
+            "name": "sample string",
+            "quantity": 0,
+            "unit": "sample string"
+          }
+        ]
+      }
+    ],
+    "budget_insight": {
+      "weekly_estimate": 0,
+      "budget_tier": "sample string",
+      "currency": "sample string",
+      "tips": [
+        "sample string"
+      ],
+      "savings_suggestions": [
+        "sample string"
+      ]
+    }
+  }
+}

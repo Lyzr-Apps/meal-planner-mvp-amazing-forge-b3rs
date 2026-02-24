@@ -1,0 +1,252 @@
+{
+  "agent_name": "meal_planner_assistant",
+  "agent_id": "699d4085890f638fa36ade21",
+  "description": "An intelligent meal planning assistant that helps busy families plan weekly meals, manage recipes, generate grocery lists with cost estimates, and provide budget-friendly cooking suggestions. Specializes in Indian home cooking with global recipe support.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "MealPlannerResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response_type": {
+            "type": "string",
+            "description": "Type of response: meal_plan, grocery_list, recipe_suggestion, budget_insight, general"
+          },
+          "message": {
+            "type": "string",
+            "description": "A friendly message or summary for the user"
+          },
+          "meal_plan": {
+            "type": "object",
+            "description": "Weekly meal plan data",
+            "properties": {
+              "week_name": { "type": "string" },
+              "family_size": { "type": "number" },
+              "dietary_preference": { "type": "string" },
+              "budget_tier": { "type": "string" },
+              "days": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "day": { "type": "string" },
+                    "breakfast": {
+                      "type": "object",
+                      "properties": {
+                        "title": { "type": "string" },
+                        "description": { "type": "string" },
+                        "tags": { "type": "array", "items": { "type": "string" } },
+                        "prep_time_minutes": { "type": "number" },
+                        "ingredients": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": { "type": "string" },
+                              "quantity": { "type": "number" },
+                              "unit": { "type": "string" }
+                            },
+                            "required": ["name", "quantity", "unit"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["title", "description", "tags", "prep_time_minutes", "ingredients"],
+                      "additionalProperties": false
+                    },
+                    "lunch": {
+                      "type": "object",
+                      "properties": {
+                        "title": { "type": "string" },
+                        "description": { "type": "string" },
+                        "tags": { "type": "array", "items": { "type": "string" } },
+                        "prep_time_minutes": { "type": "number" },
+                        "ingredients": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": { "type": "string" },
+                              "quantity": { "type": "number" },
+                              "unit": { "type": "string" }
+                            },
+                            "required": ["name", "quantity", "unit"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["title", "description", "tags", "prep_time_minutes", "ingredients"],
+                      "additionalProperties": false
+                    },
+                    "dinner": {
+                      "type": "object",
+                      "properties": {
+                        "title": { "type": "string" },
+                        "description": { "type": "string" },
+                        "tags": { "type": "array", "items": { "type": "string" } },
+                        "prep_time_minutes": { "type": "number" },
+                        "ingredients": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": { "type": "string" },
+                              "quantity": { "type": "number" },
+                              "unit": { "type": "string" }
+                            },
+                            "required": ["name", "quantity", "unit"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["title", "description", "tags", "prep_time_minutes", "ingredients"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["day", "breakfast", "lunch", "dinner"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["week_name", "family_size", "dietary_preference", "budget_tier", "days"],
+            "additionalProperties": false
+          },
+          "grocery_list": {
+            "type": "object",
+            "description": "Consolidated grocery list",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "quantity": { "type": "number" },
+                    "unit": { "type": "string" },
+                    "category": { "type": "string" },
+                    "estimated_price": { "type": "number" }
+                  },
+                  "required": ["name", "quantity", "unit", "category", "estimated_price"],
+                  "additionalProperties": false
+                }
+              },
+              "total_estimated_cost": { "type": "number" },
+              "currency": { "type": "string" },
+              "budget_tier": { "type": "string" },
+              "family_size": { "type": "number" }
+            },
+            "required": ["items", "total_estimated_cost", "currency", "budget_tier", "family_size"],
+            "additionalProperties": false
+          },
+          "recipes": {
+            "type": "array",
+            "description": "List of recipe suggestions",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "tags": { "type": "array", "items": { "type": "string" } },
+                "prep_time_minutes": { "type": "number" },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string" },
+                      "quantity": { "type": "number" },
+                      "unit": { "type": "string" }
+                    },
+                    "required": ["name", "quantity", "unit"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["title", "description", "tags", "prep_time_minutes", "ingredients"],
+              "additionalProperties": false
+            }
+          },
+          "budget_insight": {
+            "type": "object",
+            "description": "Budget analysis and tips",
+            "properties": {
+              "weekly_estimate": { "type": "number" },
+              "budget_tier": { "type": "string" },
+              "currency": { "type": "string" },
+              "tips": { "type": "array", "items": { "type": "string" } },
+              "savings_suggestions": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": ["weekly_estimate", "budget_tier", "currency", "tips", "savings_suggestions"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["response_type", "message", "meal_plan", "grocery_list", "recipes", "budget_insight"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "response_type": "string",
+    "message": "string",
+    "meal_plan": {
+      "week_name": "string",
+      "family_size": "number",
+      "dietary_preference": "string",
+      "budget_tier": "string",
+      "days": [
+        {
+          "day": "string",
+          "breakfast": {
+            "title": "string",
+            "description": "string",
+            "tags": ["string"],
+            "prep_time_minutes": "number",
+            "ingredients": [{ "name": "string", "quantity": "number", "unit": "string" }]
+          },
+          "lunch": {
+            "title": "string",
+            "description": "string",
+            "tags": ["string"],
+            "prep_time_minutes": "number",
+            "ingredients": [{ "name": "string", "quantity": "number", "unit": "string" }]
+          },
+          "dinner": {
+            "title": "string",
+            "description": "string",
+            "tags": ["string"],
+            "prep_time_minutes": "number",
+            "ingredients": [{ "name": "string", "quantity": "number", "unit": "string" }]
+          }
+        }
+      ]
+    },
+    "grocery_list": {
+      "items": [{ "name": "string", "quantity": "number", "unit": "string", "category": "string", "estimated_price": "number" }],
+      "total_estimated_cost": "number",
+      "currency": "string",
+      "budget_tier": "string",
+      "family_size": "number"
+    },
+    "recipes": [
+      {
+        "title": "string",
+        "description": "string",
+        "tags": ["string"],
+        "prep_time_minutes": "number",
+        "ingredients": [{ "name": "string", "quantity": "number", "unit": "string" }]
+      }
+    ],
+    "budget_insight": {
+      "weekly_estimate": "number",
+      "budget_tier": "string",
+      "currency": "string",
+      "tips": ["string"],
+      "savings_suggestions": ["string"]
+    }
+  }
+}
